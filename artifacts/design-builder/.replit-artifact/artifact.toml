@@ -1,5 +1,5 @@
 kind = "web"
-previewPath = "/design-builder/"
+previewPath = "/"
 title = "2AG — Design System Builder"
 version = "1.0.0"
 id = "artifacts/design-builder"
@@ -11,7 +11,7 @@ version = "1.0.0"
 
 [[services]]
 name = "web"
-paths = [ "/design-builder/" ]
+paths = [ "/" ]
 localPort = 24753
 
 [services.development]
@@ -28,4 +28,4 @@ to = "/index.html"
 
 [services.env]
 PORT = "24753"
-BASE_PATH = "/design-builder/"
+BASE_PATH = "/"
