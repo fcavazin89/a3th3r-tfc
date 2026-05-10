@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/design-builder/"
+title = "2AG — Design System Builder"
+version = "1.0.0"
+id = "artifacts/design-builder"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/design-builder/" ]
+localPort = 24753
+
+[services.development]
+run = "pnpm --filter @workspace/design-builder run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/design-builder", "run", "build" ]
+publicDir = "artifacts/design-builder/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24753"
+BASE_PATH = "/design-builder/"

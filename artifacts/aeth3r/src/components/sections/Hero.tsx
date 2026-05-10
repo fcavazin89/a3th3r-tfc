@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import heroBg from "@/assets/hero-bg.png";
-import brandManual from "@assets/ChatGPT_Image_10_de_mai._de_2026,_00_50_53_1778388861800.png";
+import brandManual from "@/assets/brand-manual.png";
 
 export function Hero() {
   return (

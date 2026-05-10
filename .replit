@@ -22,3 +22,7 @@ timeoutMs = 20000
 [[ports]]
 localPort = 18420
 externalPort = 80
+
+[[ports]]
+localPort = 24753
+externalPort = 3001
