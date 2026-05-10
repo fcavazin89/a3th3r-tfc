@@ -318,7 +318,7 @@ export function Sidebar({ ds, update, applyPreset, updateComponents }: SidebarPr
 
       {/* Footer */}
       <div className="flex-none px-3 py-2 border-t border-border">
-        <p className="text-xs text-muted-foreground">2AG Design System Builder</p>
+        <p className="text-xs text-muted-foreground" style={{ fontFamily: "'Orbitron', sans-serif", fontSize: 10, letterSpacing: '0.06em' }}>A3TH3R · DSI</p>
       </div>
     </aside>
   );

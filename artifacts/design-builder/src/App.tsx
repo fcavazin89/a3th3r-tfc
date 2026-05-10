@@ -37,7 +37,7 @@ export default function App() {
     <div className="h-full flex flex-col overflow-hidden bg-background">
       {/* Header */}
       <header className="flex-none h-11 border-b border-border flex items-center px-4 gap-4 bg-sidebar z-10">
-        <span className="font-serif text-base font-bold tracking-widest text-primary">2AG</span>
+        <span className="font-serif text-base font-bold tracking-widest text-primary" style={{ fontFamily: "'Orbitron', sans-serif", letterSpacing: '0.08em', fontSize: 13 }}>A3TH3R</span>
         <div className="w-px h-4 bg-border" />
         <input
           type="text"
@@ -87,7 +87,7 @@ export default function App() {
             </span>
           )}
           {mode === 'system' && (
-            <span className="text-xs text-muted-foreground uppercase tracking-widest">Design System Builder</span>
+            <span className="text-xs text-muted-foreground uppercase tracking-widest" style={{ letterSpacing: '0.12em' }}>Design System Intelligence</span>
           )}
         </div>
       </header>

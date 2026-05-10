@@ -18,16 +18,17 @@ export interface DesignSystem {
   };
 }
 
+// A3TH3R brand defaults — Picasso Purple + Orbitron + Futuristic
 export const defaultDesignSystem: DesignSystem = {
-  brandName: 'Acme Corp',
-  preset: 'bold',
-  primaryHue: 258,
+  brandName: 'A3TH3R',
+  preset: 'futuristic',
+  primaryHue: 255,    // Picasso Purple #7A4DFF
   primarySat: 100,
-  headingFont: 'Inter',
+  headingFont: 'Orbitron',
   bodyFont: 'Inter',
   typeScale: 1.25,
   baseSpacing: 4,
-  radius: 8,
+  radius: 2,
   components: {
     buttons: true,
     cards: true,

@@ -43,8 +43,8 @@ export const BLOCK_META: BlockMeta[] = [
 
 export const BLOCK_DEFAULTS: Record<BlockType, Record<string, unknown>> = {
   nav: {
-    logo: 'BRAND',
-    links: 'Docs, Protocol, Community, Blog',
+    logo: 'A3TH3R',
+    links: 'Protocol, Docs, Community, Blog',
     cta: 'Launch App',
     hasWallet: true,
   },

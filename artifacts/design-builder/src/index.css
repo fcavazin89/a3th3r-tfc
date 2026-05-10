@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -58,45 +58,63 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  /* Dark tool UI — Graphite palette */
-  --background: 240 15% 6%;
-  --foreground: 220 15% 85%;
-  --border: 240 10% 16%;
-  --card: 240 13% 9%;
+  /* A3TH3R Dark UI — Van Gogh Blue + Picasso Purple */
+  --background: 235 20% 6%;
+  --foreground: 220 15% 88%;
+  --border: 235 15% 16%;
+  --card: 235 18% 9%;
   --card-foreground: 220 15% 85%;
-  --card-border: 240 10% 16%;
-  --sidebar: 240 14% 8%;
+  --card-border: 235 15% 16%;
+  --sidebar: 235 20% 7%;
   --sidebar-foreground: 220 12% 70%;
-  --sidebar-border: 240 10% 14%;
-  --sidebar-primary: 258 100% 65%;
-  --sidebar-primary-foreground: 240 15% 6%;
-  --sidebar-accent: 240 12% 14%;
+  --sidebar-border: 235 15% 13%;
+
+  /* Picasso Purple as primary */
+  --sidebar-primary: 255 100% 65%;
+  --sidebar-primary-foreground: 235 20% 6%;
+  --sidebar-accent: 235 15% 12%;
   --sidebar-accent-foreground: 220 15% 85%;
-  --sidebar-ring: 258 100% 65%;
-  --popover: 240 14% 10%;
+  --sidebar-ring: 255 100% 65%;
+
+  --popover: 235 20% 10%;
   --popover-foreground: 220 15% 85%;
-  --popover-border: 240 10% 18%;
-  --primary: 258 100% 65%;
-  --primary-foreground: 240 15% 6%;
-  --secondary: 240 10% 18%;
+  --popover-border: 235 15% 18%;
+
+  /* PRIMARY = Picasso Purple #7A4DFF → HSL 255 100% 65% */
+  --primary: 255 100% 65%;
+  --primary-foreground: 235 20% 6%;
+
+  /* SECONDARY = Van Gogh Blue tint */
+  --secondary: 213 28% 18%;
   --secondary-foreground: 220 15% 85%;
-  --muted: 240 12% 12%;
+
+  --muted: 235 16% 12%;
   --muted-foreground: 220 10% 48%;
-  --accent: 240 12% 14%;
+
+  /* ACCENT = Da Vinci Gold #D4AF37 → HSL 46 66% 52% */
+  --accent: 235 15% 14%;
   --accent-foreground: 220 15% 85%;
+
   --destructive: 0 84% 60%;
   --destructive-foreground: 220 15% 95%;
-  --input: 240 10% 14%;
-  --ring: 258 100% 65%;
-  --radius: 0.375rem;
+  --input: 235 15% 13%;
+  --ring: 255 100% 65%;
+  --radius: 0.125rem;
 
-  --primary-border: hsl(258 100% 55%);
-  --secondary-border: hsl(240 10% 22%);
-  --muted-border: hsl(240 12% 16%);
-  --accent-border: hsl(240 12% 18%);
+  /* A3TH3R brand colors as raw values */
+  --a3th3r-purple: #7A4DFF;
+  --a3th3r-blue: #1B3A5F;
+  --a3th3r-gold: #D4AF37;
+  --a3th3r-paper: #F0E8D6;
+  --a3th3r-graphite: #2D2D2D;
+
+  --primary-border: hsl(255 100% 55%);
+  --secondary-border: hsl(213 28% 24%);
+  --muted-border: hsl(235 16% 18%);
+  --accent-border: hsl(235 15% 20%);
   --destructive-border: hsl(0 84% 50%);
-  --sidebar-primary-border: hsl(258 100% 55%);
-  --sidebar-accent-border: hsl(240 12% 18%);
+  --sidebar-primary-border: hsl(255 100% 55%);
+  --sidebar-accent-border: hsl(235 15% 18%);
 }
 
 @layer base {
@@ -126,5 +144,15 @@
   .dot-grid {
     background-image: radial-gradient(circle, hsl(var(--border) / 0.6) 1px, transparent 1px);
     background-size: 24px 24px;
+  }
+
+  /* A3TH3R gold glow utility */
+  .gold-glow {
+    text-shadow: 0 0 20px #D4AF3780;
+  }
+
+  /* Hexagonal clip for A3TH3R logo icon */
+  .hex-clip {
+    clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
   }
 }

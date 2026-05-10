@@ -453,7 +453,7 @@ export function FooterBlock({ block, ds }: BlockProps) {
   );
 }
 
-export function renderBlock(block: PageBlock, ds: DesignSystem) {
+export function BlockRenderer({ block, ds }: { block: PageBlock; ds: DesignSystem }) {
   switch (block.type) {
     case 'nav': return <NavBlock block={block} ds={ds} />;
     case 'hero-center': return <HeroCenterBlock block={block} ds={ds} />;

@@ -28,8 +28,8 @@ export const presets = {
     radius: 0,
   },
   futuristic: {
-    primaryHue: 280,
-    primarySat: 90,
+    primaryHue: 255,
+    primarySat: 100,
     headingFont: 'Orbitron',
     bodyFont: 'Inter',
     radius: 2,

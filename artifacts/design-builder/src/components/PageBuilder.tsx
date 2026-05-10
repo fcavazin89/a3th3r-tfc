@@ -3,7 +3,7 @@ import { PageBlock, BlockType, createBlock } from "@/lib/blocks";
 import { DesignSystem } from "@/lib/designSystem";
 import { BlockLibrary } from "@/components/BlockLibrary";
 import { BlockPropertiesPanel } from "@/components/BlockPropertiesPanel";
-import { renderBlock } from "@/components/blocks/AllBlocks";
+import { BlockRenderer } from "@/components/blocks/AllBlocks";
 import { generateShadeScale, hslToHex } from "@/lib/colorUtils";
 
 interface PageBuilderProps {
@@ -200,7 +200,7 @@ function BlockWrapper({ block, ds, isSelected, isFirst, isLast, onClick, onMoveU
       onMouseLeave={() => setHovered(false)}
       onClick={onClick}
     >
-      {renderBlock(block, ds)}
+      <BlockRenderer block={block} ds={ds} />
 
       {showOverlay && (
         <div
