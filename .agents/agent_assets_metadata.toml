@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "gF2NIJMTYr8-HDv2byQup"
+uri = "file://artifacts/aeth3r/src/assets/hero-bg.png"
+type = "image"
+title = "Holographic command center interface"
+
+[[generated]]
+id = "pX9K3z6yHjn6rWJHP8p5j"
+uri = "file://artifacts/aeth3r/src/assets/architecture.png"
+type = "image"
+title = "Abstract web3 UI architecture"
