@@ -114,7 +114,7 @@ export function Canvas({ ds }: CanvasProps) {
             {ds.brandName || "Brand Name"}
           </h1>
           <p className="text-xs text-muted-foreground uppercase tracking-widest" style={{ letterSpacing: '0.14em' }}>
-            Design System Intelligence — A3TH3R
+            Stitch — Web3 Design System Builder
           </p>
         </div>
 

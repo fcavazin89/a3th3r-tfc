@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: design-system
+    description: Design system generation operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /design-system/generate:
+    post:
+      operationId: generateDesignSystem
+      tags: [design-system]
+      summary: Generate design system
+      description: Creates a new design system based on provided parameters using AI agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateDesignSystemRequest"
+      responses:
+        "200":
+          description: Design system generated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DesignSystemResponse"
+        "400":
+          description: Invalid request parameters
+        "500":
+          description: Generation failed
 components:
   schemas:
     HealthStatus:
@@ -33,4 +58,68 @@ components:
           type: string
       required:
         - status
+    GenerateDesignSystemRequest:
+      type: object
+      properties:
+        prompt:
+          type: string
+          description: Natural language description of the desired design system
+          example: "Create a Web3 design system with purple and gold accents, glassmorphism style"
+        brandName:
+          type: string
+          description: Brand name for the design system
+          example: "Stitch"
+        preset:
+          type: string
+          enum: [minimal, bold, elegant, technical, artistic]
+          description: Base preset to start from
+          default: technical
+      required:
+        - prompt
+    DesignSystemResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the generated design system
+        brandName:
+          type: string
+        preset:
+          type: string
+        primaryHue:
+          type: number
+          description: Primary color hue (0-360)
+        secondaryHue:
+          type: number
+          description: Secondary color hue (0-360)
+        accentHue:
+          type: number
+          description: Accent color hue (0-360)
+        headingFont:
+          type: string
+          description: Font family for headings
+        bodyFont:
+          type: string
+          description: Font family for body text
+        borderRadius:
+          type: number
+          description: Border radius in pixels
+        spacing:
+          type: number
+          description: Base spacing unit in pixels
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - brandName
+        - preset
+        - primaryHue
+        - secondaryHue
+        - accentHue
+        - headingFont
+        - bodyFont
+        - borderRadius
+        - spacing
+        - createdAt
 

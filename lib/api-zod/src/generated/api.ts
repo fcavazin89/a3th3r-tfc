@@ -14,3 +14,39 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Creates a new design system based on provided parameters using AI agent
+ * @summary Generate design system
+ */
+export const generateDesignSystemBodyPresetDefault = `technical`;
+
+export const GenerateDesignSystemBody = zod.object({
+  prompt: zod
+    .string()
+    .describe("Natural language description of the desired design system"),
+  brandName: zod
+    .string()
+    .optional()
+    .describe("Brand name for the design system"),
+  preset: zod
+    .enum(["minimal", "bold", "elegant", "technical", "artistic"])
+    .default(generateDesignSystemBodyPresetDefault)
+    .describe("Base preset to start from"),
+});
+
+export const GenerateDesignSystemResponse = zod.object({
+  id: zod
+    .string()
+    .describe("Unique identifier for the generated design system"),
+  brandName: zod.string(),
+  preset: zod.string(),
+  primaryHue: zod.number().describe("Primary color hue (0-360)"),
+  secondaryHue: zod.number().describe("Secondary color hue (0-360)"),
+  accentHue: zod.number().describe("Accent color hue (0-360)"),
+  headingFont: zod.string().describe("Font family for headings"),
+  bodyFont: zod.string().describe("Font family for body text"),
+  borderRadius: zod.number().describe("Border radius in pixels"),
+  spacing: zod.number().describe("Base spacing unit in pixels"),
+  createdAt: zod.coerce.date(),
+});

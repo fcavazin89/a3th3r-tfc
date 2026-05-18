@@ -3,6 +3,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { Canvas } from "@/components/Canvas";
 import { CodePanel } from "@/components/CodePanel";
 import { PageBuilder } from "@/components/PageBuilder";
+import { SwarmPanel } from "@/components/swarm/SwarmPanel";
 import { DesignSystem, defaultDesignSystem } from "@/lib/designSystem";
 import { presets } from "@/lib/presets";
 
@@ -11,6 +12,7 @@ type Mode = 'system' | 'builder';
 export default function App() {
   const [mode, setMode] = useState<Mode>('builder');
   const [ds, setDs] = useState<DesignSystem>(defaultDesignSystem);
+  const [showSwarm, setShowSwarm] = useState(false);
 
   const update = useCallback(<K extends keyof DesignSystem>(key: K, value: DesignSystem[K]) => {
     setDs(prev => ({ ...prev, [key]: value }));
@@ -31,6 +33,11 @@ export default function App() {
 
   const updateComponents = useCallback((key: keyof DesignSystem["components"], value: boolean) => {
     setDs(prev => ({ ...prev, components: { ...prev.components, [key]: value } }));
+  }, []);
+
+  const applySwarmDesign = useCallback((design: Partial<DesignSystem>) => {
+    setDs(prev => ({ ...prev, ...design }));
+    setShowSwarm(false);
   }, []);
 
   return (
@@ -86,9 +93,16 @@ export default function App() {
               ← Tokens aplicados em tempo real
             </span>
           )}
-          {mode === 'system' && (
-            <span className="text-xs text-muted-foreground uppercase tracking-widest" style={{ letterSpacing: '0.12em' }}>Design System Intelligence</span>
-          )}
+          <button
+            onClick={() => setShowSwarm(!showSwarm)}
+            className={`px-2.5 py-1 text-xs font-semibold uppercase tracking-widest rounded border transition-colors ${
+              showSwarm
+                ? 'bg-primary text-white border-primary'
+                : 'border-border text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {showSwarm ? 'Close AI' : 'AI Swarm'}
+          </button>
         </div>
       </header>
 
@@ -98,13 +112,25 @@ export default function App() {
           <>
             <Sidebar ds={ds} update={update} applyPreset={applyPreset} updateComponents={updateComponents} />
             <Canvas ds={ds} />
-            <CodePanel ds={ds} />
+            <div className="flex">
+              <CodePanel ds={ds} />
+              {showSwarm && (
+                <div style={{ width: 280 }}>
+                  <SwarmPanel ds={ds} onApplyDesign={applySwarmDesign} />
+                </div>
+              )}
+            </div>
           </>
         ) : (
           <>
             {/* Thin design system controls sidebar in builder mode */}
             <DesignSystemQuickPanel ds={ds} update={update} applyPreset={applyPreset} />
             <PageBuilder ds={ds} />
+            {showSwarm && (
+              <div style={{ width: 280 }}>
+                <SwarmPanel ds={ds} onApplyDesign={applySwarmDesign} />
+              </div>
+            )}
           </>
         )}
       </div>

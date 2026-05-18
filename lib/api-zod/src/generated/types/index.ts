@@ -6,4 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./designSystemResponse";
+export * from "./generateDesignSystemRequest";
+export * from "./generateDesignSystemRequestPreset";
 export * from "./healthStatus";

@@ -8,3 +8,48 @@
 export interface HealthStatus {
   status: string;
 }
+
+/**
+ * Base preset to start from
+ */
+export type GenerateDesignSystemRequestPreset =
+  (typeof GenerateDesignSystemRequestPreset)[keyof typeof GenerateDesignSystemRequestPreset];
+
+export const GenerateDesignSystemRequestPreset = {
+  minimal: "minimal",
+  bold: "bold",
+  elegant: "elegant",
+  technical: "technical",
+  artistic: "artistic",
+} as const;
+
+export interface GenerateDesignSystemRequest {
+  /** Natural language description of the desired design system */
+  prompt: string;
+  /** Brand name for the design system */
+  brandName?: string;
+  /** Base preset to start from */
+  preset?: GenerateDesignSystemRequestPreset;
+}
+
+export interface DesignSystemResponse {
+  /** Unique identifier for the generated design system */
+  id: string;
+  brandName: string;
+  preset: string;
+  /** Primary color hue (0-360) */
+  primaryHue: number;
+  /** Secondary color hue (0-360) */
+  secondaryHue: number;
+  /** Accent color hue (0-360) */
+  accentHue: number;
+  /** Font family for headings */
+  headingFont: string;
+  /** Font family for body text */
+  bodyFont: string;
+  /** Border radius in pixels */
+  borderRadius: number;
+  /** Base spacing unit in pixels */
+  spacing: number;
+  createdAt: string;
+}

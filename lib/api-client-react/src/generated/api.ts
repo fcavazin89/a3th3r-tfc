@@ -5,18 +5,25 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  DesignSystemResponse,
+  GenerateDesignSystemRequest,
+  HealthStatus,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +106,91 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Creates a new design system based on provided parameters using AI agent
+ * @summary Generate design system
+ */
+export const getGenerateDesignSystemUrl = () => {
+  return `/api/design-system/generate`;
+};
+
+export const generateDesignSystem = async (
+  generateDesignSystemRequest: GenerateDesignSystemRequest,
+  options?: RequestInit,
+): Promise<DesignSystemResponse> => {
+  return customFetch<DesignSystemResponse>(getGenerateDesignSystemUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(generateDesignSystemRequest),
+  });
+};
+
+export const getGenerateDesignSystemMutationOptions = <
+  TError = ErrorType<void>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof generateDesignSystem>>,
+    TError,
+    { data: BodyType<GenerateDesignSystemRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof generateDesignSystem>>,
+  TError,
+  { data: BodyType<GenerateDesignSystemRequest> },
+  TContext
+> => {
+  const mutationKey = ["generateDesignSystem"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof generateDesignSystem>>,
+    { data: BodyType<GenerateDesignSystemRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return generateDesignSystem(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type GenerateDesignSystemMutationResult = NonNullable<
+  Awaited<ReturnType<typeof generateDesignSystem>>
+>;
+export type GenerateDesignSystemMutationBody =
+  BodyType<GenerateDesignSystemRequest>;
+export type GenerateDesignSystemMutationError = ErrorType<void>;
+
+/**
+ * @summary Generate design system
+ */
+export const useGenerateDesignSystem = <
+  TError = ErrorType<void>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof generateDesignSystem>>,
+    TError,
+    { data: BodyType<GenerateDesignSystemRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof generateDesignSystem>>,
+  TError,
+  { data: BodyType<GenerateDesignSystemRequest> },
+  TContext
+> => {
+  return useMutation(getGenerateDesignSystemMutationOptions(options));
+};
